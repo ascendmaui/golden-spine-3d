@@ -121,7 +121,7 @@ const crownRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.025, 8, 96), ne
 crownRing.rotation.x = Math.PI / 2; crown.add(crownRing);
 for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; const c = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.28, 8), goldMat); c.position.set(Math.cos(a) * 0.95, 0.14, Math.sin(a) * 0.95); crown.add(c); }
 const headBB = new THREE.Group(); headBB.position.copy(CROWN); scene.add(headBB); billboards.push(headBB);
-{ const l = label(`<div class="chip crown"><i>Owner · the head</i><b>Ascend · John Matveyev</b></div>`); l.position.set(0, 0.95, 0); l.center.set(0.5, 1); headBB.add(l); }
+{ const l = label(`<div class="chip crown"><i>Owner · the head</i><b>Ascend</b></div>`); l.position.set(0, 0.95, 0); l.center.set(0.5, 1); headBB.add(l); }
 
 // ---------- modules ----------
 const glassMat = (c) => new THREE.MeshStandardMaterial({ color: 0x0e1f45, metalness: .35, roughness: .12, transparent: true, opacity: .62, emissive: c, emissiveIntensity: .06 });

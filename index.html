@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Golden Spine · JobDeposit</title>
+<meta name="description" content="How JobDeposit grows itself, 1% a day, on Ascend's rules.">
+<style>
+@font-face{font-family:"Inter Tight";src:url(fonts/InterTight.ttf) format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"Inter";src:url(fonts/Inter.ttf) format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JetBrainsMono.ttf) format("truetype");font-weight:100 900;font-display:block}
+:root{--teal:#12b5a0;--gold:#f2b544;--hi:#FFE29A;--ink:#E6ECF7;--mute:#8FA3C8;--navy:#06112A}
+html,body{margin:0;height:100vh;background:radial-gradient(ellipse at 50% 30%,#0f2350,#0a1a3a 45%,#06112A);overflow:hidden;color:var(--ink);font-family:Inter,sans-serif}
+#app{position:fixed;inset:0}
+canvas{display:block}
+.hud{position:fixed;pointer-events:none;z-index:5}
+.brand{top:28px;left:34px;display:flex;align-items:center;gap:18px}
+.brand img{height:40px}
+.title{top:86px;left:36px;text-align:left}
+.kicker{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.32em;color:var(--mute)}
+.title h1{margin:10px 0 8px;font:700 32px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;color:#fff}
+.title p{margin:0;max-width:260px;font:400 14px/1.4 Inter,sans-serif;color:#C9D4EA}
+.tag{top:32px;right:34px;text-align:right;font:500 11px/1.7 "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--teal)}
+.tag span{color:var(--mute)}
+.cap{bottom:26px;left:50%;transform:translateX(-50%);font:600 18px/1 "Inter Tight",Inter,sans-serif;color:var(--hi);white-space:nowrap;text-shadow:0 0 18px rgba(242,181,68,.25)}
+.hint{bottom:28px;right:34px;font:500 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--mute)}
+body.capture .hint{display:none}
+/* 3D labels */
+.lbl{pointer-events:none;white-space:nowrap;transform:translateY(-2px)}
+.chip{display:flex;flex-direction:column;gap:3px;padding:7px 11px 8px;border-radius:10px;background:rgba(10,26,58,.62);border:1px solid rgba(143,163,200,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.chip b{font:650 15px/1 "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:.005em}
+.chip i{font:500 9.5px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.chip.gold{border-color:rgba(242,181,68,.55)} .chip.gold i{color:var(--gold)}
+.chip.teal{border-color:rgba(18,181,160,.6)} .chip.teal i{color:var(--teal)}
+.chip.red{border-color:rgba(255,107,107,.55)} .chip.red i{color:#FF8A8A}
+.chip.crown{padding:9px 14px 10px;border-color:rgba(255,226,154,.7);background:rgba(10,26,58,.7)}
+.chip.crown b{font-size:19px;color:var(--hi)}
+.chip.engine b{font-size:14px}
+.lbl.r .chip{margin-left:34px}.lbl.l .chip{margin-right:34px}
+.ring1{font:700 13px/1 "JetBrains Mono",monospace;color:var(--hi);padding:6px 8px;border-radius:99px;border:1px solid rgba(242,181,68,.6);background:rgba(6,17,42,.7)}
+.panel{bottom:24px;left:34px;padding:14px 16px;border-radius:14px;background:rgba(10,26,58,.62);border:1px solid rgba(18,181,160,.45);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:9px}
+.panel h3{margin:0;font:700 16px/1 "Inter Tight",Inter,sans-serif;color:#fff}
+.sub2{font:400 11.5px/1.2 Inter,sans-serif;color:#9FB0D0}
+.mon{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.18em;color:var(--mute)}
+.ill{font:600 9.5px/1 "JetBrains Mono",monospace;letter-spacing:.22em;color:var(--mute);border:1px solid rgba(143,163,200,.5);border-radius:99px;padding:5px 10px;background:rgba(6,17,42,.5)}
+.loop{display:flex;flex-direction:column;gap:6px;align-items:center}
+.steps{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--ink);opacity:.9}
+.steps em{font-style:normal;color:var(--teal)}
+.legend{display:flex;gap:12px;font:500 10.5px/1 Inter,sans-serif;color:var(--ink)}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+@media (max-width:760px){.panel{display:none}.title h1{font-size:24px}.title p{display:none}.brand img{height:28px}.tag{display:none}.cap{font-size:13px}.chip b{font-size:12px}.chip i{font-size:8px}.hint{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud brand"><img src="assets/logo.png" alt="JobDeposit"></div>
+<div class="hud title"><div class="kicker">SELF-GROWING PLATFORM · AGENT HARNESS</div><h1>The Golden Spine</h1><p>How JobDeposit grows itself, 1% a day, on Ascend&#8217;s rules</p></div>
+<div class="hud tag">● DESIGN CONCEPT<br><span>3D · LIVE SCENE</span></div>
+<div class="hud cap">Every day 1% better. Every move on Ascend&#8217;s terms.</div>
+<div class="hud panel"><h3>Daily 1% loop</h3><div class="steps">Find worst step <em>→</em> One change <em>→</em> A/B test <em>→</em> Keep winner</div><div class="sub2">Each win becomes tomorrow&#8217;s baseline · cubes = 2027, one per day</div><div class="legend"><span style="--c:#12b5a0">Change shipped, testing</span><span style="--c:#f2b544">Proven win</span><span style="--c:#1a2d5c">Quiet day</span></div><div><span class="ill">ILLUSTRATIVE</span></div></div>
+<div class="hud hint">DRAG TO ROTATE</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

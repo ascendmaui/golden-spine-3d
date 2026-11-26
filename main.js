@@ -120,11 +120,11 @@ const haloMat = new THREE.ShaderMaterial({
   uniforms: { uT: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, vertexShader: VS,
   fragmentShader: `uniform float uT; varying vec3 vN; varying vec3 vV; varying float vY; varying float vA;
     vec3 hsv(float h){ return clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.); }
-    void main(){ float f=abs(dot(vN,vV)); float g=pow(f,3.)*.09; float s=vA/6.2831853*4.+vY*.42-uT*.16;
+    void main(){ float f=abs(dot(vN,vV)); float g=pow(f,2.4)*.17; float s=vA/6.2831853*4.+vY*.42-uT*.16;
       vec3 c=mix(vec3(.85,.95,1.),mix(vec3(1.),hsv(fract(floor(s+.5)*.25+vY*.03-uT*.015)),.35),.5+.5*cos(6.2831853*s));
       gl_FragColor=vec4(c*g,g); }`
 });
-const halo = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, Y1 - Y0 + 0.4, 64, 1, true), haloMat);
+const halo = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, Y1 - Y0 + 0.4, 64, 1, true), haloMat);
 halo.position.y = beam.position.y; scene.add(halo);
 
 const goldMat = new THREE.MeshPhysicalMaterial({ color: 0xf0b04a, metalness: 1, roughness: 0.25, clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 1.25, emissive: 0x2a1704, emissiveIntensity: 0.4 });
@@ -169,16 +169,16 @@ function glowTex() { const c = document.createElement('canvas'); c.width = c.hei
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.18, 'rgba(255,255,255,.55)'); gr.addColorStop(.5, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; }
 const GLOW = glowTex();
-const glassMat = () => new THREE.MeshPhysicalMaterial({ color: 0xbfe4ff, metalness: 0, roughness: 0.1, transmission: MOBILE ? 0 : 0.92, thickness: 0.45, ior: 1.42,
+const glassMat = (c) => new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0xdff2ff).lerp(c, .25), metalness: 0, roughness: 0.1, transmission: MOBILE ? 0 : 0.92, thickness: 0.45, ior: 1.42,
   transparent: true, opacity: MOBILE ? 0.35 : 1, envMapIntensity: 1.2, clearcoat: 1, clearcoatRoughness: 0.08, attenuationColor: new THREE.Color(0x0a1a3a), attenuationDistance: 1.2 });
-function makeModule(color, size = [0.95, 0.58, 0.58], icon = 'oct') {
+function makeModule(color, size = [1.1, 0.66, 0.66], icon = 'oct') {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new RoundedBoxGeometry(...size, 4, 0.1), glassMat()); g.add(body);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(...size, 4, 0.1), glassMat(color)); g.add(body);
   const edgeMat = new THREE.LineBasicMaterial({ color: hdr(color, 1.3), toneMapped: false, transparent: true, opacity: .8 });
   const edges = glowOn(new THREE.LineSegments(new THREE.EdgesGeometry(new RoundedBoxGeometry(...size.map(v => v * 1.005), 2, 0.1), 40), edgeMat)); g.add(edges);
   const coreMat = new THREE.MeshBasicMaterial({ color: hdr(color, 1.2), toneMapped: false });
-  const core = glowOn(new THREE.Mesh(icon === 'oct' ? new THREE.OctahedronGeometry(0.12, 0) : new THREE.TorusGeometry(0.1, 0.03, 8, 24), coreMat)); g.add(core);
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: color, transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.setScalar(0.9); g.add(sp);
+  const core = glowOn(new THREE.Mesh(icon === 'oct' ? new THREE.OctahedronGeometry(0.15, 0) : new THREE.TorusGeometry(0.12, 0.034, 8, 32), coreMat)); g.add(core);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: color, transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.setScalar(1.1); g.add(sp);
   return { g, edgeMat, coreMat, core, sp, color };
 }
 const AGENTS = [['Coordinator', 'Growth lead'], ['Marketing', 'Content & SEO'], ['Sales', 'Contractor leads'], ['Onboarding', 'Runs the daily 1% loop'],
@@ -195,7 +195,7 @@ function connect(pos, joinY, color) {
   const join = glowOn(new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 16), new THREE.MeshBasicMaterial({ color: hdr(color, 2), toneMapped: false }))); join.position.copy(b); scene.add(join);
   return { curve, tube, b };
 }
-const HR = 4.4;
+const HR = 5.1;
 AGENTS.forEach(([n, sub], i) => {
   const y = 4.25 - i * 1.38, ang = i * (Math.PI * 2 * 0.29) + 0.35;
   const pos = new THREE.Vector3(Math.cos(ang) * HR, y, Math.sin(ang) * HR);
@@ -205,7 +205,7 @@ AGENTS.forEach(([n, sub], i) => {
   const l = label(`<div class="chip ${n === 'Onboarding' ? 'teal' : 'gold'}"><i>${String(i + 1).padStart(2, '0')} · ${sub}</i><b>${n}</b></div>`); m.g.add(l);
   nodes.push({ lab: l, name: n, mod: m, pos, y, c, color, ph: [mod(i * 0.618 * 3, 3), mod(i * 0.382 * 5 + 1.3, 5)], bob: i * 1.3 });
 });
-{ const y = 5.6, ang = -0.95, pos = new THREE.Vector3(Math.cos(ang) * 2.9, y, Math.sin(ang) * 2.9);
+{ const y = 5.6, ang = -0.95, pos = new THREE.Vector3(Math.cos(ang) * 3.2, y, Math.sin(ang) * 3.2);
   const m = makeModule(TEAL, [0.8, 0.5, 0.5], 'ring'); m.g.position.copy(pos); m.g.lookAt(0, y, 0); scene.add(m.g);
   const c = connect(pos, y - 0.2, TEAL);
   const l = label(`<div class="chip teal"><i>Live · roles set by login</i><b>Site assistant</b></div>`); m.g.add(l);

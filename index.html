@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Golden Spine · JobDeposit</title>
+<link rel="icon" href="assets/logo.png">
 <meta name="description" content="How JobDeposit grows itself, 1% a day, on Ascend's rules.">
 <style>
 @font-face{font-family:"Inter Tight";src:url(fonts/InterTight.ttf) format("truetype");font-weight:100 900;font-display:block}
@@ -27,7 +28,7 @@ canvas{display:block}
 body.capture .hint{display:none}
 /* 3D labels */
 .lbl{pointer-events:none;white-space:nowrap;transform:translateY(-2px)}
-.chip{display:flex;flex-direction:column;gap:3px;padding:7px 11px 8px;border-radius:10px;background:rgba(10,26,58,.62);border:1px solid rgba(143,163,200,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.chip{display:flex;flex-direction:column;gap:4px;padding:7px 12px 8px;border-radius:9px;background:linear-gradient(180deg,rgba(14,31,69,.72),rgba(6,17,42,.72));border:1px solid rgba(143,163,200,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .chip b{font:650 15px/1 "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:.005em}
 .chip i{font:500 9.5px/1 "JetBrains Mono",monospace;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .chip.gold{border-color:rgba(242,181,68,.55)} .chip.gold i{color:var(--gold)}
@@ -36,7 +37,14 @@ body.capture .hint{display:none}
 .chip.crown{padding:9px 14px 10px;border-color:rgba(255,226,154,.7);background:rgba(10,26,58,.7)}
 .chip.crown b{font-size:19px;color:var(--hi)}
 .chip.engine b{font-size:14px}
-.lbl.r .chip{margin-left:34px}.lbl.l .chip{margin-right:34px}
+.lbl.r .chip{margin-left:36px}.lbl.l .chip{margin-right:36px}
+.lbl .chip{position:relative;transition:none}
+.lbl.r .chip:before,.lbl.l .chip:before{content:"";position:absolute;top:50%;width:28px;height:1px;opacity:.7}
+.lbl.r .chip:before{left:-31px;background:linear-gradient(90deg,transparent,currentColor)}
+.lbl.l .chip:before{right:-31px;background:linear-gradient(270deg,transparent,currentColor)}
+.chip.gold{color:rgba(242,181,68,.9)}.chip.teal{color:rgba(18,181,160,.95)}.chip.red{color:rgba(255,107,107,.9)}
+.lbl.far .chip{opacity:.42;filter:saturate(.6)}
+.lbl.far .chip i{display:none}
 .ring1{font:700 13px/1 "JetBrains Mono",monospace;color:var(--hi);padding:6px 8px;border-radius:99px;border:1px solid rgba(242,181,68,.6);background:rgba(6,17,42,.7)}
 .panel{bottom:24px;left:34px;padding:14px 16px;border-radius:14px;background:rgba(10,26,58,.62);border:1px solid rgba(18,181,160,.45);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:9px}
 .panel h3{margin:0;font:700 16px/1 "Inter Tight",Inter,sans-serif;color:#fff}
